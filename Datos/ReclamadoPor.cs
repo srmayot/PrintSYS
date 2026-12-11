@@ -44,5 +44,38 @@ namespace PrintSYS.Datos
                 }
             }
         }
+
+        // Largo máximo de la columna ReclamadoPor (varchar(50) en la BD)
+        public const int LargoMaximoNombre = 50;
+
+        // Devuelve true si ya existe un reclamador con ese nombre.
+        // La intercalación de la columna (Modern_Spanish_CI_AS) no distingue
+        // mayúsculas: "sergio mayot" y "Sergio Mayot" se consideran iguales.
+        public bool existeReclamadoPor(string nombre)
+        {
+            using (SqlConnection sqlcon = ConexionBD.creaInstancia().ConnectBD())
+            using (SqlCommand cmd = new SqlCommand(
+                "SELECT COUNT(*) FROM TB_ReclamadoPor WHERE ReclamadoPor = @Nombre", sqlcon))
+            {
+                cmd.Parameters.Add("@Nombre", SqlDbType.VarChar, LargoMaximoNombre).Value = nombre;
+                int cantidad = (int)cmd.ExecuteScalar();
+                return cantidad > 0;
+            }
+        }
+
+        // Inserta un nuevo reclamador y devuelve el Id generado por la BD.
+        // Si algo falla lanza la excepción: el formulario decide qué mostrar.
+        public int insertarReclamadoPor(string nombre)
+        {
+            using (SqlConnection sqlcon = ConexionBD.creaInstancia().ConnectBD())
+            using (SqlCommand cmd = new SqlCommand(
+                "INSERT INTO TB_ReclamadoPor (ReclamadoPor) " +
+                "OUTPUT INSERTED.IdReclamadoPor " +
+                "VALUES (@Nombre)", sqlcon))
+            {
+                cmd.Parameters.Add("@Nombre", SqlDbType.VarChar, LargoMaximoNombre).Value = nombre;
+                return (int)cmd.ExecuteScalar();
+            }
+        }
     }
 }

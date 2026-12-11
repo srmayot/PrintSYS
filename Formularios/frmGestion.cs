@@ -1,6 +1,7 @@
 ﻿using ClosedXML.Excel;
 using PrintSYS.Datos;
 using System;
+using System.Configuration;
 using System.Data;
 using System.Diagnostics;
 using System.IO;
@@ -160,17 +161,25 @@ namespace PrintSYS.Formularios
             Application.Exit();
         }
 
-        //Link Znuny de ejemplo
+        // Abre la cola de Znuny (URL configurada en App.config)
         private void linkOtrs_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            string url = "https://ticket.empresa.com.py/znuny/index.pl?Action=AgentTicketQueue;QueueID=36;View=;Filter=Unlocked";
+            string url = ConfigurationManager.AppSettings["ZnunyURL"];
+
+            if (!Uri.TryCreate(url, UriKind.Absolute, out Uri uri) ||
+        (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
+            {
+                MessageBox.Show("No está configurada la URL de Znuny (clave 'ZnunyUrl' en el archivo de configuración).",
+                    "PrintSYS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             try
             {
-                System.Diagnostics.Process.Start(new ProcessStartInfo
+                Process.Start(new ProcessStartInfo
                 {
-                    FileName = url,
-                    UseShellExecute = true // Importante para que funcione en .NET Core y versiones recientes
+                    FileName = uri.AbsoluteUri,
+                    UseShellExecute = true
                 });
             }
             catch (Exception ex)
@@ -249,7 +258,7 @@ namespace PrintSYS.Formularios
             }
 
             // 3. Validar Fechas (Fecha de fin no puede ser menor a la de inicio si está activada)
-            if (dtpFechaFin.Format != DateTimePickerFormat.Custom || dtpFechaFin.Checked)
+            if (dtpFechaFin.Checked)
             {
                 if (dtpFechaFin.Value.Date < dtpFechaInicio.Value.Date)
                 {
@@ -278,7 +287,7 @@ namespace PrintSYS.Formularios
 
                 DateTime? fechaFin = null;
 
-                if (dtpFechaFin.Format != DateTimePickerFormat.Custom || dtpFechaFin.Checked)
+                if (dtpFechaFin.Checked)
                 {
                     fechaFin = dtpFechaFin.Value;
                 }
@@ -383,9 +392,7 @@ namespace PrintSYS.Formularios
 
             dtpFechaFin.Value = DateTime.Today;
             dtpFechaFin.Checked = false;
-            dtpFechaFin.Enabled = false;
             dtpFechaFin.Format = DateTimePickerFormat.Custom;
-            dtpFechaFin.CustomFormat = " ";
         }
 
         //BOTON BUSCAR
@@ -492,23 +499,6 @@ namespace PrintSYS.Formularios
                 dtpFechaInicio.Value = Convert.ToDateTime(fechaInicio);
             }
 
-            /*var fechaFin = dgvLista.CurrentRow.Cells["Fecha_Fin_Rec"].Value;
-            dtpFechaFin.Enabled = true;
-
-            if (fechaFin != null && fechaFin != DBNull.Value && fechaFin.ToString() != "")
-            {
-                dtpFechaFin.Format = DateTimePickerFormat.Custom;
-                dtpFechaFin.CustomFormat = "dd/MM/yyyy";
-                dtpFechaFin.Checked = true;
-                dtpFechaFin.Value = Convert.ToDateTime(fechaFin);
-            }
-            else
-            {
-                dtpFechaFin.Format = DateTimePickerFormat.Custom;
-                dtpFechaFin.CustomFormat = " ";
-                dtpFechaFin.Checked = false;
-            }*/
-
             var fechaFin = dgvLista.CurrentRow.Cells["Fecha_Fin_Rec"].Value;
             dtpFechaFin.Enabled = true;
 
@@ -521,10 +511,8 @@ namespace PrintSYS.Formularios
             }
             else
             {
-                dtpFechaFin.Format = DateTimePickerFormat.Custom;
-                dtpFechaFin.CustomFormat = "dd/MM/yyyy";
                 dtpFechaFin.Value = DateTime.Today;
-                dtpFechaFin.Checked = true;
+                dtpFechaFin.Checked = false;
             }
 
             // COMBOS POR ID
@@ -690,8 +678,16 @@ namespace PrintSYS.Formularios
 
         private void agregarUsuarioToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            frmAgregarUsuario formulario = new frmAgregarUsuario();
-            formulario.ShowDialog();
+            using (frmAgregarReclamadorPor formulario = new frmAgregarReclamadorPor())
+            {
+                // ShowDialog espera hasta que se cierre el formulario.
+                // Solo si se guardó (OK) recargamos el combo y seleccionamos al nuevo.
+                if (formulario.ShowDialog(this) == DialogResult.OK)
+                {
+                    cargarReclamadoPor();
+                    cmbReclamdoPor.SelectedValue = formulario.IdNuevoReclamador;
+                }
+            }
         }
     }
 }

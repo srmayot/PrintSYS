@@ -263,7 +263,7 @@
             this.desactivarUsuarioToolStripMenuItem1});
             this.agregarUsuarioToolStripMenuItem.Name = "agregarUsuarioToolStripMenuItem";
             this.agregarUsuarioToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.agregarUsuarioToolStripMenuItem.Text = "Usuarios";
+            this.agregarUsuarioToolStripMenuItem.Text = "Reclamadores";
             // 
             // desactivarUsuarioToolStripMenuItem
             // 
@@ -793,7 +793,7 @@
             // 
             this.agregarUsuarioToolStripMenuItem1.Name = "agregarUsuarioToolStripMenuItem1";
             this.agregarUsuarioToolStripMenuItem1.Size = new System.Drawing.Size(180, 22);
-            this.agregarUsuarioToolStripMenuItem1.Text = "Agregar usuario";
+            this.agregarUsuarioToolStripMenuItem1.Text = "Agregar reclamador";
             this.agregarUsuarioToolStripMenuItem1.Click += new System.EventHandler(this.agregarUsuarioToolStripMenuItem1_Click);
             // 
             // desactivarUsuarioToolStripMenuItem1
