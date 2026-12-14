@@ -21,7 +21,20 @@ namespace PrintSYS.Formularios
 
         private void frmInicio_Load(object sender, EventArgs e)
         {
-
+            // Pre-calienta la conexion a la BD en segundo plano mientras el usuario
+            // esta en esta pantalla. La primera conexion es la lenta (carga de SqlClient,
+            // login, handshake); al cerrarla queda en el pool y frmGestion la reutiliza.
+            Task.Run(() =>
+            {
+                try
+                {
+                    using (var cn = PrintSYS.Datos.ConexionBD.creaInstancia().ConnectBD()) { }
+                }
+                catch
+                {
+                    // Si falla, frmGestion mostrara el error al cargar normalmente
+                }
+            });
         }
 
         private void btnEmpezar_Click(object sender, EventArgs e)
