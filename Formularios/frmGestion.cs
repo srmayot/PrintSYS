@@ -19,10 +19,14 @@ namespace PrintSYS.Formularios
             this.WindowState = FormWindowState.Normal;
         }
 
+        // Ultimo texto consultado, para no repetir la misma busqueda
+        private string ultimaBusqueda = null;
+
         #region "METODOS"
         //Cargar Reclamos en el Dgv
         private void cargarReclamos(string cBusqueda)
         {
+            ultimaBusqueda = cBusqueda;
             Impresora reclamos = new Impresora();
             dgvLista.DataSource = reclamos.listarReclamos(cBusqueda);
 
@@ -34,6 +38,32 @@ namespace PrintSYS.Formularios
             dgvLista.Columns["Id_MedioRec"].Visible = false;
             dgvLista.Columns["Id_Reserva"].Visible = false;
             dgvLista.Columns["Id_Estado"].Visible = false;
+        }
+
+        private void limpiarFormulario()
+        {
+            cmbModelo.SelectedIndex = -1;
+            txtSerial.Clear();
+            cmbSucursal.SelectedIndex = -1;
+            txtDetalles.Clear();
+            txtIP.Clear();
+            txtNroTicket.Clear();
+            txtNombrContc.Clear();
+            txtTelContc.Clear();
+            cmbCargoContc.SelectedIndex = -1;
+            cmbReclamadoA.SelectedIndex = -1;
+            cmbMedioRec.SelectedIndex = -1;
+            cmbReclamdoPor.SelectedIndex = -1;
+            cmbImpReserva.SelectedIndex = -1;
+            cmbEstadoReclamo.SelectedIndex = -1;
+            txtObs.Clear();
+            txtDiasAtraso.Clear();
+
+            dtpFechaInicio.Value = DateTime.Today;
+            dtpFechaFin.Value = DateTime.Today;
+            dtpFechaFin.Checked = false;
+            dtpFechaFin.Format = DateTimePickerFormat.Custom;
+            idImpresora = 0; // Vuelve a modo "nuevo": si estaba editando, Guardar ya no sobrescribe ese reclamo
         }
 
         //Formato de la lista del Dgv
@@ -354,8 +384,7 @@ namespace PrintSYS.Formularios
 
                     cargarReclamos("%");
                     formatoListaReclamos();
-                    btnCancelar_Click(sender, e);
-                    idImpresora = 0;
+                    limpiarFormulario();
                 }
             }
             catch (Exception ex)
@@ -369,42 +398,15 @@ namespace PrintSYS.Formularios
 
         private void btnCancelar_Click(object sender, EventArgs e)
         {
-            cmbModelo.SelectedIndex = -1;
-            txtSerial.Clear();
-            cmbSucursal.SelectedIndex = -1;
-            txtDetalles.Clear();
-            txtIP.Clear();
-            txtNroTicket.Clear();
-            txtNombrContc.Clear();
-            txtTelContc.Clear();
-            cmbCargoContc.SelectedIndex = -1;
-            cmbReclamadoA.SelectedIndex = -1;
-            cmbMedioRec.SelectedIndex = -1;
-            cmbReclamdoPor.SelectedIndex = -1;
-            dtpFechaInicio.Value = DateTime.Today;
-            dtpFechaFin.Value = DateTime.Today;
-            cmbImpReserva.SelectedIndex = -1;
-            cmbEstadoReclamo.SelectedIndex = -1;
-            txtObs.Clear();
-            txtDiasAtraso.Clear();
-
-            dtpFechaInicio.Value = DateTime.Today;
-
-            dtpFechaFin.Value = DateTime.Today;
-            dtpFechaFin.Checked = false;
-            dtpFechaFin.Format = DateTimePickerFormat.Custom;
+            limpiarFormulario();
         }
 
-        //BOTON BUSCAR
-        private void btnBuscar_Click(object sender, EventArgs e)
-        {
-            cargarReclamos(txtBuscar.Text);
-        }
-
-        //Cuadro de texto buscar --- igual función que btnBuscar
+        //Cuadro de texto buscar: reinicia el timer en cada tecla y la consulta
+        //se hace una sola vez, 300ms despues de que el usuario deja de escribir
         private void txtBuscar_TextChanged(object sender, EventArgs e)
         {
-            cargarReclamos(txtBuscar.Text);
+            tmrBuscar.Stop();
+            tmrBuscar.Start();
         }
 
         private void btnReporte_Click(object sender, EventArgs e)
@@ -563,6 +565,7 @@ namespace PrintSYS.Formularios
 
                     cargarReclamos("%");
                     formatoListaReclamos();
+                    limpiarFormulario();
                 }
                 else
                 {
@@ -688,6 +691,20 @@ namespace PrintSYS.Formularios
                     cmbReclamdoPor.SelectedValue = formulario.IdNuevoReclamador;
                 }
             }
+        }
+
+        private void tmrBuscar_Tick(object sender, EventArgs e)
+        {
+            tmrBuscar.Stop();
+
+            string busqueda = txtBuscar.Text.Trim();
+            if (busqueda.Length == 0) busqueda = "%";
+
+            // Si el texto no cambio desde la ultima consulta, no vuelve a ir a la BD
+            if (busqueda == ultimaBusqueda) return;
+
+            cargarReclamos(busqueda);
+            formatoListaReclamos();
         }
     }
 }
