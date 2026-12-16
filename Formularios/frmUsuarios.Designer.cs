@@ -45,13 +45,13 @@
             dgvUsuarios.Name = "dgvUsuarios";
             dgvUsuarios.ReadOnly = true;
             dgvUsuarios.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            dgvUsuarios.Size = new System.Drawing.Size(776, 395);
+            dgvUsuarios.Size = new System.Drawing.Size(616, 345);
             dgvUsuarios.TabIndex = 0;
             // 
             // btnAgregar
             // 
             btnAgregar.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            btnAgregar.Location = new System.Drawing.Point(12, 413);
+            btnAgregar.Location = new System.Drawing.Point(12, 363);
             btnAgregar.Name = "btnAgregar";
             btnAgregar.Size = new System.Drawing.Size(90, 27);
             btnAgregar.TabIndex = 1;
@@ -63,9 +63,10 @@
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(800, 450);
+            ClientSize = new System.Drawing.Size(640, 400);
             Controls.Add(btnAgregar);
             Controls.Add(dgvUsuarios);
+            MinimumSize = new System.Drawing.Size(500, 300);
             Name = "frmUsuarios";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             Text = "Administrar usuarios";
