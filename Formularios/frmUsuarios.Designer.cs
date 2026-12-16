@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             dgvUsuarios = new System.Windows.Forms.DataGridView();
+            btnAgregar = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)dgvUsuarios).BeginInit();
             SuspendLayout();
             // 
@@ -44,14 +45,26 @@
             dgvUsuarios.Name = "dgvUsuarios";
             dgvUsuarios.ReadOnly = true;
             dgvUsuarios.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            dgvUsuarios.Size = new System.Drawing.Size(776, 405);
+            dgvUsuarios.Size = new System.Drawing.Size(776, 395);
             dgvUsuarios.TabIndex = 0;
+            // 
+            // btnAgregar
+            // 
+            btnAgregar.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            btnAgregar.Location = new System.Drawing.Point(12, 413);
+            btnAgregar.Name = "btnAgregar";
+            btnAgregar.Size = new System.Drawing.Size(90, 27);
+            btnAgregar.TabIndex = 1;
+            btnAgregar.Text = "Agregar";
+            btnAgregar.UseVisualStyleBackColor = true;
+            btnAgregar.Click += btnAgregar_Click;
             // 
             // frmUsuarios
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new System.Drawing.Size(800, 450);
+            Controls.Add(btnAgregar);
             Controls.Add(dgvUsuarios);
             Name = "frmUsuarios";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
@@ -64,5 +77,6 @@
         #endregion
 
         private System.Windows.Forms.DataGridView dgvUsuarios;
+        private System.Windows.Forms.Button btnAgregar;
     }
 }

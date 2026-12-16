@@ -38,5 +38,17 @@ namespace PrintSYS.Formularios
         {
             cargarUsuarios();
         }
+
+        private void btnAgregar_Click(object sender, EventArgs e)
+        {
+            using (frmAgregarReclamadorPor formulario = new frmAgregarReclamadorPor())
+            {
+                // Solo si se guardó (OK) recargamos la grilla
+                if (formulario.ShowDialog(this) == DialogResult.OK)
+                {
+                    cargarUsuarios();
+                }
+            }
+        }
     }
 }
