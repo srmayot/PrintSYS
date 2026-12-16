@@ -144,6 +144,8 @@ namespace PrintSYS.Formularios
 
         private void frmGestion_Load(object sender, EventArgs e)
         {
+            // El menú Administración solo lo ve el admin (TL)
+            usuariosToolStripMenuItem.Visible = Sesion.EsAdmin;
 
             cargarReclamos("%");
             formatoListaReclamos();
