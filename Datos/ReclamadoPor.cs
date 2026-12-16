@@ -96,5 +96,19 @@ namespace PrintSYS.Datos
                 return null;
             }
         }
+        // Lista TODOS los usuarios (activos e inactivos) para la pantalla de administración.
+        public DataTable listarUsuarios()
+        {
+            using (SqlConnection sqlcon = ConexionBD.creaInstancia().ConnectBD())
+            using (SqlCommand cmd = new SqlCommand(
+                "SELECT IdReclamadoPor, ReclamadoPor AS Nombre, UsuarioWindows, EsAdmin, Activo " +
+                "FROM TB_ReclamadoPor " +
+                "ORDER BY Activo DESC, ReclamadoPor", sqlcon))
+            {
+                DataTable tabla = new DataTable();
+                tabla.Load(cmd.ExecuteReader());
+                return tabla;
+            }
+        }
     }
 }

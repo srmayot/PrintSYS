@@ -708,5 +708,13 @@ namespace PrintSYS.Formularios
             cargarReclamos(busqueda);
             formatoListaReclamos();
         }
+
+        private void mnuAdministrarUsuarios_Click(object sender, EventArgs e)
+        {
+            using (frmUsuarios formulario = new frmUsuarios())
+            {
+                formulario.ShowDialog(this);
+            }
+        }
     }
 }

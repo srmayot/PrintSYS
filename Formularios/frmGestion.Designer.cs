@@ -43,7 +43,7 @@
             usuariosToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             agregarUsuarioToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             agregarUsuarioToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
-            desactivarUsuarioToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            mnuAdministrarUsuarios = new System.Windows.Forms.ToolStripMenuItem();
             desactivarUsuarioToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             agregarSucursalToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             desactivarSucursalToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -265,29 +265,30 @@
             // 
             // agregarUsuarioToolStripMenuItem
             // 
-            agregarUsuarioToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { agregarUsuarioToolStripMenuItem1, desactivarUsuarioToolStripMenuItem1 });
+            agregarUsuarioToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { agregarUsuarioToolStripMenuItem1, mnuAdministrarUsuarios });
             agregarUsuarioToolStripMenuItem.Name = "agregarUsuarioToolStripMenuItem";
-            agregarUsuarioToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
+            agregarUsuarioToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             agregarUsuarioToolStripMenuItem.Text = "Reclamadores";
             // 
             // agregarUsuarioToolStripMenuItem1
             // 
             agregarUsuarioToolStripMenuItem1.Name = "agregarUsuarioToolStripMenuItem1";
-            agregarUsuarioToolStripMenuItem1.Size = new System.Drawing.Size(179, 22);
+            agregarUsuarioToolStripMenuItem1.Size = new System.Drawing.Size(180, 22);
             agregarUsuarioToolStripMenuItem1.Text = "Agregar reclamador";
             agregarUsuarioToolStripMenuItem1.Click += agregarUsuarioToolStripMenuItem1_Click;
             // 
-            // desactivarUsuarioToolStripMenuItem1
+            // mnuAdministrarUsuarios
             // 
-            desactivarUsuarioToolStripMenuItem1.Name = "desactivarUsuarioToolStripMenuItem1";
-            desactivarUsuarioToolStripMenuItem1.Size = new System.Drawing.Size(179, 22);
-            desactivarUsuarioToolStripMenuItem1.Text = "Desactivar usuario";
+            mnuAdministrarUsuarios.Name = "mnuAdministrarUsuarios";
+            mnuAdministrarUsuarios.Size = new System.Drawing.Size(183, 22);
+            mnuAdministrarUsuarios.Text = "Administrar usuarios";
+            mnuAdministrarUsuarios.Click += mnuAdministrarUsuarios_Click;
             // 
             // desactivarUsuarioToolStripMenuItem
             // 
             desactivarUsuarioToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { agregarSucursalToolStripMenuItem, desactivarSucursalToolStripMenuItem });
             desactivarUsuarioToolStripMenuItem.Name = "desactivarUsuarioToolStripMenuItem";
-            desactivarUsuarioToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
+            desactivarUsuarioToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             desactivarUsuarioToolStripMenuItem.Text = "Sucursales";
             // 
             // agregarSucursalToolStripMenuItem
@@ -835,7 +836,6 @@
             // 
             // tmrBuscar
             // 
-            tmrBuscar.Enabled = false;
             tmrBuscar.Interval = 300;
             tmrBuscar.Tick += tmrBuscar_Tick;
             // 
@@ -976,7 +976,7 @@
         private System.Windows.Forms.ToolStripMenuItem agregarUsuarioToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem desactivarUsuarioToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem agregarUsuarioToolStripMenuItem1;
-        private System.Windows.Forms.ToolStripMenuItem desactivarUsuarioToolStripMenuItem1;
+        private System.Windows.Forms.ToolStripMenuItem mnuAdministrarUsuarios;
         private System.Windows.Forms.ToolStripMenuItem agregarSucursalToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem desactivarSucursalToolStripMenuItem;
         private System.Windows.Forms.Timer tmrBuscar;

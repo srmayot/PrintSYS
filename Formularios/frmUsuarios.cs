@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PrintSYS.Datos;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +16,27 @@ namespace PrintSYS.Formularios
         public frmUsuarios()
         {
             InitializeComponent();
+        }
+
+        // Carga (o recarga) la grilla con todos los usuarios
+        private void cargarUsuarios()
+        {
+            try
+            {
+                ReclamadoPor datos = new ReclamadoPor();
+                dgvUsuarios.DataSource = datos.listarUsuarios();
+                dgvUsuarios.Columns["IdReclamadoPor"].Visible = false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar los usuarios: " + ex.Message,
+                    "PrintSYS", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void frmUsuarios_Load(object sender, EventArgs e)
+        {
+            cargarUsuarios();
         }
     }
 }
