@@ -225,6 +225,7 @@
             lblTitulo.AutoSize = true;
             lblTitulo.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             lblTitulo.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            lblTitulo.Anchor = System.Windows.Forms.AnchorStyles.Top;
             lblTitulo.Location = new System.Drawing.Point(622, 28);
             lblTitulo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             lblTitulo.Name = "lblTitulo";
@@ -234,7 +235,7 @@
             // 
             // linkOtrs
             // 
-            linkOtrs.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            linkOtrs.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             linkOtrs.AutoSize = true;
             linkOtrs.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             linkOtrs.Location = new System.Drawing.Point(1348, 32);
@@ -305,7 +306,6 @@
             // 
             // lblSerial
             // 
-            lblSerial.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             lblSerial.AutoSize = true;
             lblSerial.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             lblSerial.Location = new System.Drawing.Point(428, 82);
@@ -328,7 +328,6 @@
             // 
             // lblSucursal
             // 
-            lblSucursal.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             lblSucursal.AutoSize = true;
             lblSucursal.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             lblSucursal.Location = new System.Drawing.Point(882, 82);
@@ -352,7 +351,6 @@
             // 
             // txtIP
             // 
-            txtIP.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             txtIP.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             txtIP.Location = new System.Drawing.Point(769, 126);
             txtIP.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
@@ -373,7 +371,6 @@
             // 
             // txtDetalles
             // 
-            txtDetalles.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             txtDetalles.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             txtDetalles.Location = new System.Drawing.Point(168, 126);
             txtDetalles.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
@@ -383,7 +380,6 @@
             // 
             // cmbSucursal
             // 
-            cmbSucursal.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             cmbSucursal.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             cmbSucursal.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             cmbSucursal.FormattingEnabled = true;
@@ -395,7 +391,6 @@
             // 
             // label10
             // 
-            label10.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             label10.AutoSize = true;
             label10.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             label10.Location = new System.Drawing.Point(10, 381);
@@ -407,7 +402,6 @@
             // 
             // dtpFechaFin
             // 
-            dtpFechaFin.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             dtpFechaFin.CalendarFont = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             dtpFechaFin.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             dtpFechaFin.Location = new System.Drawing.Point(180, 377);
@@ -430,7 +424,6 @@
             // 
             // txtNombrContc
             // 
-            txtNombrContc.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             txtNombrContc.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             txtNombrContc.Location = new System.Drawing.Point(138, 210);
             txtNombrContc.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
@@ -440,7 +433,6 @@
             // 
             // label13
             // 
-            label13.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             label13.AutoSize = true;
             label13.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             label13.Location = new System.Drawing.Point(558, 213);
@@ -453,7 +445,6 @@
             // 
             // txtTelContc
             // 
-            txtTelContc.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             txtTelContc.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             txtTelContc.Location = new System.Drawing.Point(663, 209);
             txtTelContc.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
@@ -463,7 +454,6 @@
             // 
             // label14
             // 
-            label14.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             label14.AutoSize = true;
             label14.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             label14.Location = new System.Drawing.Point(1007, 381);
@@ -475,7 +465,6 @@
             // 
             // cmbCargoContc
             // 
-            cmbCargoContc.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             cmbCargoContc.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             cmbCargoContc.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             cmbCargoContc.FormattingEnabled = true;
@@ -498,7 +487,6 @@
             // 
             // lblObservacion
             // 
-            lblObservacion.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             lblObservacion.AutoSize = true;
             lblObservacion.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             lblObservacion.Location = new System.Drawing.Point(581, 384);
@@ -510,7 +498,6 @@
             // 
             // txtObs
             // 
-            txtObs.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             txtObs.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             txtObs.Location = new System.Drawing.Point(663, 377);
             txtObs.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
@@ -520,7 +507,6 @@
             // 
             // txtNroTicket
             // 
-            txtNroTicket.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             txtNroTicket.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             txtNroTicket.Location = new System.Drawing.Point(1097, 126);
             txtNroTicket.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
@@ -530,7 +516,6 @@
             // 
             // lblCargo
             // 
-            lblCargo.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             lblCargo.AutoSize = true;
             lblCargo.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             lblCargo.Location = new System.Drawing.Point(971, 213);
@@ -542,7 +527,6 @@
             // 
             // label19
             // 
-            label19.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             label19.AutoSize = true;
             label19.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             label19.Location = new System.Drawing.Point(980, 134);
@@ -554,7 +538,6 @@
             // 
             // txtDiasAtraso
             // 
-            txtDiasAtraso.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             txtDiasAtraso.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             txtDiasAtraso.Location = new System.Drawing.Point(1155, 377);
             txtDiasAtraso.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
@@ -565,7 +548,6 @@
             // 
             // label20
             // 
-            label20.Anchor = System.Windows.Forms.AnchorStyles.None;
             label20.AutoSize = true;
             label20.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             label20.Location = new System.Drawing.Point(486, 264);
@@ -577,7 +559,6 @@
             // 
             // label21
             // 
-            label21.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             label21.AutoSize = true;
             label21.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             label21.Location = new System.Drawing.Point(908, 264);
@@ -600,7 +581,6 @@
             // 
             // cmbReclamadoA
             // 
-            cmbReclamadoA.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             cmbReclamadoA.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             cmbReclamadoA.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             cmbReclamadoA.FormattingEnabled = true;
@@ -612,7 +592,6 @@
             // 
             // cmbReclamdoPor
             // 
-            cmbReclamdoPor.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             cmbReclamdoPor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             cmbReclamdoPor.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             cmbReclamdoPor.FormattingEnabled = true;
@@ -624,7 +603,6 @@
             // 
             // cmbMedioRec
             // 
-            cmbMedioRec.Anchor = System.Windows.Forms.AnchorStyles.None;
             cmbMedioRec.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             cmbMedioRec.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             cmbMedioRec.FormattingEnabled = true;
@@ -648,7 +626,6 @@
             // 
             // txtBuscar
             // 
-            txtBuscar.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             txtBuscar.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             txtBuscar.Location = new System.Drawing.Point(111, 472);
             txtBuscar.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
@@ -671,7 +648,6 @@
             // 
             // label7
             // 
-            label7.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             label7.AutoSize = true;
             label7.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             label7.Location = new System.Drawing.Point(727, 134);
@@ -683,7 +659,6 @@
             // 
             // txtSerial
             // 
-            txtSerial.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             txtSerial.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             txtSerial.Location = new System.Drawing.Point(528, 78);
             txtSerial.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
@@ -695,6 +670,7 @@
             // 
             btnActualizar.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             btnActualizar.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            btnActualizar.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             btnActualizar.Location = new System.Drawing.Point(1128, 465);
             btnActualizar.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             btnActualizar.Name = "btnActualizar";
@@ -706,7 +682,6 @@
             // 
             // cmbEstadoReclamo
             // 
-            cmbEstadoReclamo.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             cmbEstadoReclamo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             cmbEstadoReclamo.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             cmbEstadoReclamo.FormattingEnabled = true;
@@ -718,7 +693,6 @@
             // 
             // label12
             // 
-            label12.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             label12.AutoSize = true;
             label12.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             label12.Location = new System.Drawing.Point(873, 330);
@@ -730,7 +704,6 @@
             // 
             // cmbImpReserva
             // 
-            cmbImpReserva.Anchor = System.Windows.Forms.AnchorStyles.None;
             cmbImpReserva.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             cmbImpReserva.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             cmbImpReserva.FormattingEnabled = true;
@@ -742,7 +715,6 @@
             // 
             // label15
             // 
-            label15.Anchor = System.Windows.Forms.AnchorStyles.None;
             label15.AutoSize = true;
             label15.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             label15.Location = new System.Drawing.Point(532, 330);
@@ -775,7 +747,6 @@
             // 
             // btnGuardar
             // 
-            btnGuardar.Anchor = System.Windows.Forms.AnchorStyles.None;
             btnGuardar.BackColor = System.Drawing.Color.Transparent;
             btnGuardar.Cursor = System.Windows.Forms.Cursors.Hand;
             btnGuardar.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
@@ -792,7 +763,6 @@
             // 
             // btnCancelar
             // 
-            btnCancelar.Anchor = System.Windows.Forms.AnchorStyles.None;
             btnCancelar.BackColor = System.Drawing.Color.Transparent;
             btnCancelar.Cursor = System.Windows.Forms.Cursors.Hand;
             btnCancelar.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
@@ -895,10 +865,10 @@
             Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
             MainMenuStrip = menuStrip1;
             Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            MinimumSize = new System.Drawing.Size(1536, 729);
             Name = "frmGestion";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             Text = "PrintSYS";
-            WindowState = System.Windows.Forms.FormWindowState.Maximized;
             Load += frmGestion_Load;
             panel1.ResumeLayout(false);
             pnlTitulo.ResumeLayout(false);

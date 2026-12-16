@@ -49,7 +49,7 @@
             panel1.Location = new System.Drawing.Point(0, 0);
             panel1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             panel1.Name = "panel1";
-            panel1.Size = new System.Drawing.Size(1520, 359);
+            panel1.Size = new System.Drawing.Size(1100, 359);
             panel1.TabIndex = 1;
             // 
             // label1
@@ -57,7 +57,7 @@
             label1.AutoSize = true;
             label1.Font = new System.Drawing.Font("Segoe UI", 27.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             label1.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            label1.Location = new System.Drawing.Point(488, 207);
+            label1.Location = new System.Drawing.Point(272, 207);
             label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new System.Drawing.Size(555, 50);
@@ -70,7 +70,7 @@
             label4.AutoSize = true;
             label4.Font = new System.Drawing.Font("Segoe UI", 27.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             label4.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            label4.Location = new System.Drawing.Point(502, 93);
+            label4.Location = new System.Drawing.Point(297, 93);
             label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new System.Drawing.Size(505, 50);
@@ -96,7 +96,7 @@
             btnEmpezar.Cursor = System.Windows.Forms.Cursors.Hand;
             btnEmpezar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             btnEmpezar.Font = new System.Drawing.Font("Segoe UI Semibold", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            btnEmpezar.Location = new System.Drawing.Point(488, 486);
+            btnEmpezar.Location = new System.Drawing.Point(290, 446);
             btnEmpezar.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             btnEmpezar.Name = "btnEmpezar";
             btnEmpezar.Size = new System.Drawing.Size(519, 66);
@@ -110,15 +110,16 @@
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            ClientSize = new System.Drawing.Size(1520, 690);
+            ClientSize = new System.Drawing.Size(1100, 600);
             Controls.Add(btnEmpezar);
             Controls.Add(panel1);
+            FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
             Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            MaximizeBox = false;
             Name = "frmInicio";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             Text = "PrintSYS";
-            WindowState = System.Windows.Forms.FormWindowState.Maximized;
             Load += frmInicio_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();

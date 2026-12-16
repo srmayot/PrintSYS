@@ -10,6 +10,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+    <ApplicationIcon>imgs\impresora_inicio.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

@@ -16,7 +16,6 @@ namespace PrintSYS.Formularios
         public frmGestion()
         {
             InitializeComponent();
-            this.WindowState = FormWindowState.Normal;
         }
 
         // Ultimo texto consultado, para no repetir la misma busqueda

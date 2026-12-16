@@ -17,7 +17,6 @@ namespace PrintSYS.Formularios
         public frmInicio()
         {
             InitializeComponent();
-            this.WindowState = FormWindowState.Normal;
         }
 
         private void frmInicio_Load(object sender, EventArgs e)
