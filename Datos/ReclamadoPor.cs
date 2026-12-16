@@ -48,6 +48,9 @@ namespace PrintSYS.Datos
         // Largo máximo de la columna ReclamadoPor (varchar(50) en la BD)
         public const int LargoMaximoNombre = 50;
 
+        // Largo máximo de la columna UsuarioWindows (varchar(100) en la BD)
+        public const int LargoMaximoUsuarioWindows = 100;
+
         // Devuelve true si ya existe un reclamador con ese nombre.
         // La intercalación de la columna (Modern_Spanish_CI_AS) no distingue
         // mayúsculas: "sergio mayot" y "Sergio Mayot" se consideran iguales.
@@ -63,20 +66,43 @@ namespace PrintSYS.Datos
             }
         }
 
-        // Inserta un nuevo reclamador y devuelve el Id generado por la BD.
-        // Si algo falla lanza la excepción: el formulario decide qué mostrar.
-        public int insertarReclamadoPor(string nombre)
+        // Devuelve true si ese usuario de Windows ya está asignado a alguien
+        // (activo o no: el índice único de la BD no permite repetirlo).
+        public bool existeUsuarioWindows(string usuarioWindows)
         {
             using (SqlConnection sqlcon = ConexionBD.creaInstancia().ConnectBD())
             using (SqlCommand cmd = new SqlCommand(
-                "INSERT INTO TB_ReclamadoPor (ReclamadoPor) " +
+                "SELECT COUNT(*) FROM TB_ReclamadoPor WHERE UsuarioWindows = @UsuarioWindows", sqlcon))
+            {
+                cmd.Parameters.Add("@UsuarioWindows", SqlDbType.VarChar, LargoMaximoUsuarioWindows).Value = usuarioWindows;
+                int cantidad = (int)cmd.ExecuteScalar();
+                return cantidad > 0;
+            }
+        }
+
+        // Inserta un nuevo usuario/reclamador y devuelve el Id generado por la BD.
+        // usuarioWindows es opcional: si viene vacío se guarda NULL.
+        // Si algo falla lanza la excepción: el formulario decide qué mostrar.
+        public int insertarReclamadoPor(string nombre, string usuarioWindows = null, bool esAdmin = false)
+        {
+            using (SqlConnection sqlcon = ConexionBD.creaInstancia().ConnectBD())
+            using (SqlCommand cmd = new SqlCommand(
+                "INSERT INTO TB_ReclamadoPor (ReclamadoPor, UsuarioWindows, EsAdmin) " +
                 "OUTPUT INSERTED.IdReclamadoPor " +
-                "VALUES (@Nombre)", sqlcon))
+                "VALUES (@Nombre, @UsuarioWindows, @EsAdmin)", sqlcon))
             {
                 cmd.Parameters.Add("@Nombre", SqlDbType.VarChar, LargoMaximoNombre).Value = nombre;
+
+                // Vacío -> NULL: el índice único admite varios NULL pero no dos ''
+                cmd.Parameters.Add("@UsuarioWindows", SqlDbType.VarChar, LargoMaximoUsuarioWindows).Value =
+                    string.IsNullOrWhiteSpace(usuarioWindows) ? (object)DBNull.Value : usuarioWindows.Trim();
+
+                cmd.Parameters.Add("@EsAdmin", SqlDbType.Bit).Value = esAdmin;
+
                 return (int)cmd.ExecuteScalar();
             }
         }
+
         // Busca al usuario de Windows que está usando la app.
         // Devuelve su fila si existe y está activo; si no, devuelve null.
         public DataRow obtenerUsuarioActual()
