@@ -77,5 +77,24 @@ namespace PrintSYS.Datos
                 return (int)cmd.ExecuteScalar();
             }
         }
+        // Busca al usuario de Windows que está usando la app.
+        // Devuelve su fila si existe y está activo; si no, devuelve null.
+        public DataRow obtenerUsuarioActual()
+        {
+            using (SqlConnection sqlcon = ConexionBD.creaInstancia().ConnectBD())
+            using (SqlCommand cmd = new SqlCommand(
+                "SELECT IdReclamadoPor, ReclamadoPor, EsAdmin " +
+                "FROM TB_ReclamadoPor " +
+                "WHERE UsuarioWindows = SUSER_SNAME() AND Activo = 1", sqlcon))
+            {
+                DataTable tabla = new DataTable();
+                tabla.Load(cmd.ExecuteReader());
+
+                if (tabla.Rows.Count == 1)
+                    return tabla.Rows[0];
+
+                return null;
+            }
+        }
     }
 }
