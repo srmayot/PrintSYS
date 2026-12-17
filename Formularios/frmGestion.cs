@@ -52,7 +52,7 @@ namespace PrintSYS.Formularios
             cmbCargoContc.SelectedIndex = -1;
             cmbReclamadoA.SelectedIndex = -1;
             cmbMedioRec.SelectedIndex = -1;
-            cmbReclamdoPor.SelectedIndex = -1;
+            cargarReclamadoPor();
             cmbImpReserva.SelectedIndex = -1;
             cmbEstadoReclamo.SelectedIndex = -1;
             txtObs.Clear();
