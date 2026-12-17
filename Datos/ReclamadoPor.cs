@@ -136,5 +136,28 @@ namespace PrintSYS.Datos
                 return tabla;
             }
         }
+        // Activa (true) o desactiva (false) a un usuario. Es baja lógica: no se borra nada.
+        public void cambiarActivo(int idReclamadoPor, bool activo)
+        {
+            using (SqlConnection sqlcon = ConexionBD.creaInstancia().ConnectBD())
+            using (SqlCommand cmd = new SqlCommand(
+                "UPDATE TB_ReclamadoPor SET Activo = @Activo WHERE IdReclamadoPor = @Id", sqlcon))
+            {
+                cmd.Parameters.Add("@Activo", SqlDbType.Bit).Value = activo;
+                cmd.Parameters.Add("@Id", SqlDbType.Int).Value = idReclamadoPor;
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        // Cuenta cuántos administradores activos hay. Sirve para no dejar la app sin admin.
+        public int contarAdminsActivos()
+        {
+            using (SqlConnection sqlcon = ConexionBD.creaInstancia().ConnectBD())
+            using (SqlCommand cmd = new SqlCommand(
+                "SELECT COUNT(*) FROM TB_ReclamadoPor WHERE EsAdmin = 1 AND Activo = 1", sqlcon))
+            {
+                return (int)cmd.ExecuteScalar();
+            }
+        }
     }
 }
