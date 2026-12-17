@@ -18,6 +18,7 @@ namespace PrintSYS.Formularios
         private void btnAgregar_Click(object sender, EventArgs e)
         {
             string nombre = txtNombre.Text.Trim();
+            string usuarioWindows = txtUsuarioWindows.Text.Trim();
 
             // 1. Validar que no esté vacío
             if (string.IsNullOrEmpty(nombre))
@@ -42,8 +43,18 @@ namespace PrintSYS.Formularios
                     return;
                 }
 
+                // 2b. Evitar que dos personas tengan el mismo usuario de Windows
+                if (usuarioWindows.Length > 0 && datos.existeUsuarioWindows(usuarioWindows))
+                {
+                    MessageBox.Show("El usuario de Windows \"" + usuarioWindows + "\" ya está asignado a otra persona.", "PrintSYS",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtUsuarioWindows.SelectAll();
+                    txtUsuarioWindows.Focus();
+                    return;
+                }
+
                 // 3. Guardar y devolver el resultado a quien abrió el formulario
-                IdNuevoReclamador = datos.insertarReclamadoPor(nombre);
+                IdNuevoReclamador = datos.insertarReclamadoPor(nombre, usuarioWindows, chkEsAdmin.Checked);
 
                 MessageBox.Show("Reclamador agregado correctamente.", "PrintSYS",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
