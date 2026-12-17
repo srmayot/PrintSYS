@@ -42,7 +42,6 @@
             menuStrip1 = new System.Windows.Forms.MenuStrip();
             usuariosToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             agregarUsuarioToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            agregarUsuarioToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             mnuAdministrarUsuarios = new System.Windows.Forms.ToolStripMenuItem();
             desactivarUsuarioToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             agregarSucursalToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -222,10 +221,10 @@
             // 
             // lblTitulo
             // 
+            lblTitulo.Anchor = System.Windows.Forms.AnchorStyles.Top;
             lblTitulo.AutoSize = true;
             lblTitulo.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             lblTitulo.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            lblTitulo.Anchor = System.Windows.Forms.AnchorStyles.Top;
             lblTitulo.Location = new System.Drawing.Point(622, 28);
             lblTitulo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             lblTitulo.Name = "lblTitulo";
@@ -266,17 +265,10 @@
             // 
             // agregarUsuarioToolStripMenuItem
             // 
-            agregarUsuarioToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { agregarUsuarioToolStripMenuItem1, mnuAdministrarUsuarios });
+            agregarUsuarioToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { mnuAdministrarUsuarios });
             agregarUsuarioToolStripMenuItem.Name = "agregarUsuarioToolStripMenuItem";
             agregarUsuarioToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             agregarUsuarioToolStripMenuItem.Text = "Reclamadores";
-            // 
-            // agregarUsuarioToolStripMenuItem1
-            // 
-            agregarUsuarioToolStripMenuItem1.Name = "agregarUsuarioToolStripMenuItem1";
-            agregarUsuarioToolStripMenuItem1.Size = new System.Drawing.Size(180, 22);
-            agregarUsuarioToolStripMenuItem1.Text = "Agregar reclamador";
-            agregarUsuarioToolStripMenuItem1.Click += agregarUsuarioToolStripMenuItem1_Click;
             // 
             // mnuAdministrarUsuarios
             // 
@@ -668,9 +660,9 @@
             // 
             // btnActualizar
             // 
+            btnActualizar.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             btnActualizar.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             btnActualizar.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            btnActualizar.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             btnActualizar.Location = new System.Drawing.Point(1128, 465);
             btnActualizar.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             btnActualizar.Name = "btnActualizar";
@@ -945,7 +937,6 @@
         private System.Windows.Forms.ToolStripMenuItem usuariosToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem agregarUsuarioToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem desactivarUsuarioToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem agregarUsuarioToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem mnuAdministrarUsuarios;
         private System.Windows.Forms.ToolStripMenuItem agregarSucursalToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem desactivarSucursalToolStripMenuItem;

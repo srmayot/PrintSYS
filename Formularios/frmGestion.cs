@@ -680,20 +680,6 @@ namespace PrintSYS.Formularios
 
         }
 
-        private void agregarUsuarioToolStripMenuItem1_Click(object sender, EventArgs e)
-        {
-            using (frmAgregarReclamadoPor formulario = new frmAgregarReclamadoPor())
-            {
-                // ShowDialog espera hasta que se cierre el formulario.
-                // Solo si se guardó (OK) recargamos el combo y seleccionamos al nuevo.
-                if (formulario.ShowDialog(this) == DialogResult.OK)
-                {
-                    cargarReclamadoPor();
-                    cmbReclamdoPor.SelectedValue = formulario.IdNuevoReclamador;
-                }
-            }
-        }
-
         private void tmrBuscar_Tick(object sender, EventArgs e)
         {
             tmrBuscar.Stop();
@@ -713,6 +699,15 @@ namespace PrintSYS.Formularios
             using (frmUsuarios formulario = new frmUsuarios())
             {
                 formulario.ShowDialog(this);
+            }
+
+            // Al volver, recargamos el combo por si se agregó o desactivó a alguien,
+            // sin perder lo que estaba elegido
+            object seleccionado = cmbReclamdoPor.SelectedValue;
+            cargarReclamadoPor();
+            if (seleccionado != null)
+            {
+                cmbReclamdoPor.SelectedValue = seleccionado;
             }
         }
     }
