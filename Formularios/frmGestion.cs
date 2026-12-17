@@ -53,6 +53,7 @@ namespace PrintSYS.Formularios
             cmbReclamadoA.SelectedIndex = -1;
             cmbMedioRec.SelectedIndex = -1;
             cargarReclamadoPor();
+            cmbReclamdoPor.SelectedValue = Sesion.IdUsuario; // Por defecto, quien usa la app
             cmbImpReserva.SelectedIndex = -1;
             cmbEstadoReclamo.SelectedIndex = -1;
             txtObs.Clear();
@@ -155,6 +156,7 @@ namespace PrintSYS.Formularios
             cargarReclamadoA();
             cargarMedioReclamo();
             cargarReclamadoPor();
+            cmbReclamdoPor.SelectedValue = Sesion.IdUsuario; // Por defecto, quien usa la app
             configurarOrdenTab();
 
             dtpFechaInicio.CustomFormat = "dd/MM/yyyy";
