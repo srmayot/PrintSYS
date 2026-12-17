@@ -129,10 +129,10 @@ namespace PrintSYS.Formularios
             cmbMedioRec.SelectedIndex = -1;
         }
         //Cargar Reclamado/por CMB
-        public void cargarReclamadoPor()
+        public void cargarReclamadoPor(int? idIncluir = null)
         {
             ReclamadoPor dato = new ReclamadoPor();
-            cmbReclamdoPor.DataSource = dato.listarReclamadoPor();
+            cmbReclamdoPor.DataSource = dato.listarReclamadoPor(idIncluir);
             cmbReclamdoPor.ValueMember = "IdReclamadoPor";
             cmbReclamdoPor.DisplayMember = "ReclamadoPor";
             cmbReclamdoPor.SelectedIndex = -1;
@@ -523,7 +523,10 @@ namespace PrintSYS.Formularios
             cmbCargoContc.SelectedValue = dgvLista.CurrentRow.Cells["Id_Cargo"].Value;
             cmbReclamadoA.SelectedValue = dgvLista.CurrentRow.Cells["Id_ReclamadoA"].Value;
             cmbMedioRec.SelectedValue = dgvLista.CurrentRow.Cells["Id_MedioRec"].Value;
-            cmbReclamdoPor.SelectedValue = dgvLista.CurrentRow.Cells["Id_ReclamadoPor"].Value;
+            // Recargamos incluyendo a quien reclamó, por si hoy está inactivo
+            int idReclamadoPor = Convert.ToInt32(dgvLista.CurrentRow.Cells["Id_ReclamadoPor"].Value);
+            cargarReclamadoPor(idReclamadoPor);
+            cmbReclamdoPor.SelectedValue = idReclamadoPor;
             cmbImpReserva.SelectedValue = dgvLista.CurrentRow.Cells["Id_Reserva"].Value;
             cmbEstadoReclamo.SelectedValue = dgvLista.CurrentRow.Cells["Id_Estado"].Value;
 

@@ -11,7 +11,7 @@ namespace PrintSYS.Datos
 {
     public class ReclamadoPor
     {
-        public DataTable listarReclamadoPor()
+        public DataTable listarReclamadoPor(int? idIncluir = null)
         {
             SqlDataReader resultado;
             DataTable tabla = new DataTable();
@@ -22,6 +22,9 @@ namespace PrintSYS.Datos
                 sqlcon = ConexionBD.creaInstancia().ConnectBD();
                 SqlCommand comando = new SqlCommand("SP_LISTAR_RECLAMADO_POR", sqlcon);
                 comando.CommandType = CommandType.StoredProcedure;
+                // Opcional: incluir a esta persona aunque esté inactiva (para reclamos viejos)
+                comando.Parameters.Add("@IdIncluir", SqlDbType.Int).Value =
+                    idIncluir.HasValue ? (object)idIncluir.Value : DBNull.Value;
 
                 //sqlcon.Open();
 
