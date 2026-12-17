@@ -589,31 +589,8 @@ namespace PrintSYS.Formularios
 
         private void button2_Click(object sender, EventArgs e)
         {
-            idImpresora = 0;
-
-            txtSerial.Clear();
-            txtDetalles.Clear();
-            txtIP.Clear();
-            txtNroTicket.Clear();
-            txtNombrContc.Clear();
-            txtTelContc.Clear();
-            txtObs.Clear();
-            txtDiasAtraso.Clear();
-
-            cmbModelo.SelectedIndex = -1;
-            cmbSucursal.SelectedIndex = -1;
-            cmbEstadoReclamo.SelectedIndex = -1;
-            cmbImpReserva.SelectedIndex = -1;
-            cmbMedioRec.SelectedIndex = -1;
-            cmbCargoContc.SelectedIndex = -1;
-            cmbReclamadoA.SelectedIndex = -1;
-            cmbReclamdoPor.SelectedIndex = -1;
-
-            dtpFechaInicio.Value = DateTime.Now;
-
-            dtpFechaFin.Checked = false;
-            dtpFechaFin.Format = DateTimePickerFormat.Custom;
-            dtpFechaFin.CustomFormat = " ";
+            limpiarFormulario();
+            dtpFechaFin.CustomFormat = " "; // Muestra la fecha de fin vacía
 
             MessageBox.Show("Formulario listo para nuevo registro.");
         }
