@@ -4,12 +4,12 @@ using PrintSYS.Datos;
 
 namespace PrintSYS.Formularios
 {
-    public partial class frmAgregarReclamadorPor : Form
+    public partial class frmAgregarReclamadoPor : Form
     {
         // Id del reclamador recién creado. Lo lee frmGestion para seleccionarlo en el combo.
         public int IdNuevoReclamador { get; private set; }
 
-        public frmAgregarReclamadorPor()
+        public frmAgregarReclamadoPor()
         {
             InitializeComponent();
             txtNombre.MaxLength = ReclamadoPor.LargoMaximoNombre;

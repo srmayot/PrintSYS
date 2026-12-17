@@ -1,6 +1,6 @@
 ﻿namespace PrintSYS.Formularios
 {
-    partial class frmAgregarReclamadorPor
+    partial class frmAgregarReclamadoPor
     {
         /// <summary>
         /// Required designer variable.

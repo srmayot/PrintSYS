@@ -682,7 +682,7 @@ namespace PrintSYS.Formularios
 
         private void agregarUsuarioToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            using (frmAgregarReclamadorPor formulario = new frmAgregarReclamadorPor())
+            using (frmAgregarReclamadoPor formulario = new frmAgregarReclamadoPor())
             {
                 // ShowDialog espera hasta que se cierre el formulario.
                 // Solo si se guardó (OK) recargamos el combo y seleccionamos al nuevo.
