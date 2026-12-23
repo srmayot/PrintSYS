@@ -69,17 +69,37 @@ namespace PrintSYS.Formularios
         //Formato de la lista del Dgv
         private void formatoListaReclamos()
         {
-            dgvLista.Columns["ID"].Width = 30;
-            dgvLista.Columns["Modelo"].Width = 90;
-            dgvLista.Columns["NroSerial"].Width = 80;
+            // Encabezados legibles (se ven en la grilla y se copian al Excel)
+            dgvLista.Columns["NroSerial"].HeaderText = "Nro. serie";
+            dgvLista.Columns["DetalleProblema"].HeaderText = "Detalle del problema";
+            dgvLista.Columns["NroTicket"].HeaderText = "Nro. ticket";
+            dgvLista.Columns["Nombre"].HeaderText = "Contacto";
+            dgvLista.Columns["Telefono"].HeaderText = "Teléfono";
+            dgvLista.Columns["Reclamado_A"].HeaderText = "Reclamado a";
+            dgvLista.Columns["MedioReclamo"].HeaderText = "Medio de reclamo";
+            dgvLista.Columns["Reclamado_Por"].HeaderText = "Reclamado por";
+            dgvLista.Columns["Fecha_Inicio_Rec"].HeaderText = "Fecha inicio";
+            dgvLista.Columns["Reserva"].HeaderText = "Imp. reserva";
+            dgvLista.Columns["Fecha_Fin_Rec"].HeaderText = "Fecha fin";
+            dgvLista.Columns["Observacion"].HeaderText = "Observación";
+            dgvLista.Columns["DiasAtrasados"].HeaderText = "Días atrasados";
 
-            dgvLista.Columns["Sucursal"].Width = 120;
-            dgvLista.Columns["DetalleProblema"].Width = 300;
+            // Ancho según el contenido (se calcula después de poner los encabezados,
+            // porque el encabezado también cuenta para el ancho)
+            dgvLista.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
 
-            dgvLista.Columns["IP"].Width = 80;
-            dgvLista.Columns["NroTicket"].Width = 100;
+            // Tope para las columnas de texto largo, así no ocupan media pantalla
+            limitarAncho("DetalleProblema", 300);
+            limitarAncho("Observacion", 250);
+        }
 
-            dgvLista.Columns["DiasAtrasados"].Width = 60;
+        // Si la columna quedó más ancha que el máximo, la achica al máximo
+        private void limitarAncho(string columna, int maximo)
+        {
+            if (dgvLista.Columns[columna].Width > maximo)
+            {
+                dgvLista.Columns[columna].Width = maximo;
+            }
         }
 
         //Cargar Modelos CMB
