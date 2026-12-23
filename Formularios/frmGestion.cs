@@ -43,7 +43,7 @@ namespace PrintSYS.Formularios
         {
             cmbModelo.SelectedIndex = -1;
             txtSerial.Clear();
-            cmbSucursal.SelectedIndex = -1;
+            cargarSucursal(); // Recarga solo activas (saca la inactiva que se agregó al editar)
             txtDetalles.Clear();
             txtIP.Clear();
             txtNroTicket.Clear();
@@ -93,10 +93,10 @@ namespace PrintSYS.Formularios
         }
 
         //Cargar Sucursal CMB
-        private void cargarSucursal()
+        private void cargarSucursal(int? idIncluir = null)
         {
             Sucursal dato = new Sucursal();
-            cmbSucursal.DataSource = dato.listarSucursal();
+            cmbSucursal.DataSource = dato.listarSucursal(idIncluir);
             cmbSucursal.ValueMember = "IdSuc";
             cmbSucursal.DisplayMember = "Sucursal";
             cmbSucursal.SelectedIndex = -1;
@@ -521,7 +521,10 @@ namespace PrintSYS.Formularios
             }
 
             // COMBOS POR ID
-            cmbSucursal.SelectedValue = dgvLista.CurrentRow.Cells["Id_Suc"].Value;
+            // Recargamos incluyendo la sucursal del reclamo, por si hoy está inactiva
+            int idSuc = Convert.ToInt32(dgvLista.CurrentRow.Cells["Id_Suc"].Value);
+            cargarSucursal(idSuc);
+            cmbSucursal.SelectedValue = idSuc;
             cmbCargoContc.SelectedValue = dgvLista.CurrentRow.Cells["Id_Cargo"].Value;
             cmbReclamadoA.SelectedValue = dgvLista.CurrentRow.Cells["Id_ReclamadoA"].Value;
             cmbMedioRec.SelectedValue = dgvLista.CurrentRow.Cells["Id_MedioRec"].Value;
@@ -690,6 +693,23 @@ namespace PrintSYS.Formularios
             if (seleccionado != null)
             {
                 cmbReclamdoPor.SelectedValue = seleccionado;
+            }
+        }
+
+        private void mnuAdministrarSucursales_Click(object sender, EventArgs e)
+        {
+            using (frmSucursales formulario = new frmSucursales())
+            {
+                formulario.ShowDialog(this);
+            }
+
+            // Al volver, recargamos el combo por si se agregó o desactivó alguna,
+            // sin perder lo que estaba elegido
+            object seleccionado = cmbSucursal.SelectedValue;
+            cargarSucursal();
+            if (seleccionado != null)
+            {
+                cmbSucursal.SelectedValue = seleccionado;
             }
         }
     }
