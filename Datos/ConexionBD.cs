@@ -8,6 +8,14 @@ namespace PrintSYS.Datos
     {
         private static ConexionBD conn = null;
 
+        // Desde Visual Studio (Debug) se usa la base de PRUEBAS;
+        // la app publicada (Release) usa la base REAL.
+#if DEBUG
+        private const string NombreConexion = "PrintSYS.cn.pruebas";
+#else
+        private const string NombreConexion = "PrintSYS.cn";
+#endif
+
         public ConexionBD() { }
 
         public SqlConnection ConnectBD()
@@ -15,7 +23,7 @@ namespace PrintSYS.Datos
             SqlConnection conexionSQL = new SqlConnection();
 
             string cadena = ConfigurationManager
-                .ConnectionStrings["PrintSYS.cn"].ConnectionString;
+                .ConnectionStrings[NombreConexion].ConnectionString;
 
             conexionSQL.ConnectionString = cadena;
             conexionSQL.Open();

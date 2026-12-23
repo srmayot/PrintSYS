@@ -172,7 +172,7 @@ namespace PrintSYS.Formularios
             string version = Environment.GetEnvironmentVariable("ClickOnce_CurrentVersion");
             toolStripStatusLabel1.Text = version != null
                 ? "Versión " + version
-                : "Versión de desarrollo";
+                : "Versión de desarrollo - BD de PRUEBAS";
 
             cargarReclamos("%");
             formatoListaReclamos();
