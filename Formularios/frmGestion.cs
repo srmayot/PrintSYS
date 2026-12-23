@@ -3,6 +3,7 @@ using PrintSYS.Datos;
 using System;
 using System.Configuration;
 using System.Data;
+using System.Globalization;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -434,66 +435,132 @@ namespace PrintSYS.Formularios
 
         private void btnReporte_Click(object sender, EventArgs e)
         {
-            try
+            if (dgvLista.Rows.Count == 0)
             {
-                if (dgvLista.Rows.Count == 0)
-                {
-                    MessageBox.Show("No hay datos para exportar.");
-                    return;
-                }
+                MessageBox.Show("No hay datos para exportar.", "PrintSYS",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
 
-                SaveFileDialog sfd = new SaveFileDialog();
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
                 sfd.Filter = "Excel (*.xlsx)|*.xlsx";
-                sfd.FileName = "Reclamos.xlsx";
+                sfd.FileName = "Reclamos_" + DateTime.Today.ToString("yyyy-MM-dd") + ".xlsx";
 
-                if (sfd.ShowDialog() == DialogResult.OK)
+                if (sfd.ShowDialog() != DialogResult.OK) return;
+
+                try
                 {
-                    using (var wb = new XLWorkbook())
-                    {
-                        var ws = wb.Worksheets.Add("Reclamos");
-
-                        int colIndex = 0;
-                        for (int i = 0; i < dgvLista.Columns.Count; i++)
-                        {
-                            if (dgvLista.Columns[i].Visible)
-                            {
-                                var cell = ws.Cell(1, colIndex + 1);
-                                cell.Value = dgvLista.Columns[i].HeaderText;
-                                cell.Style.Font.Bold = true;
-                                colIndex++;
-                            }
-                        }
-
-                        for (int i = 0; i < dgvLista.Rows.Count; i++)
-                        {
-                            colIndex = 0;
-
-                            for (int j = 0; j < dgvLista.Columns.Count; j++)
-                            {
-                                if (dgvLista.Columns[j].Visible)
-                                {
-                                    object valor = dgvLista.Rows[i].Cells[j].Value;
-
-                                    if (valor != null && valor != DBNull.Value)
-                                        ws.Cell(i + 2, colIndex + 1).Value = XLCellValue.FromObject(valor);
-
-                                    colIndex++;
-                                }
-                            }
-                        }
-
-                        ws.Columns().AdjustToContents();
-
-                        wb.SaveAs(sfd.FileName);
-                    }
-
-                    MessageBox.Show("Excel exportado correctamente.");
+                    exportarExcel(sfd.FileName);
+                    MessageBox.Show("Excel exportado correctamente.", "PrintSYS",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (IOException)
+                {
+                    MessageBox.Show("No se pudo guardar el archivo. ¿Está abierto en Excel?\nCerralo y probá de nuevo.",
+                        "PrintSYS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al exportar: " + ex.Message, "PrintSYS",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
-            catch (Exception ex)
+        }
+
+        // Arma el Excel con el mismo formato que la planilla BD_Reclamos del equipo
+        private void exportarExcel(string ruta)
+        {
+            // Mismo orden y nombres que la planilla original; al final, los datos extra de PrintSYS
+            string[] encabezados =
             {
-                MessageBox.Show("Error al exportar: " + ex.Message);
+                "Mod. Impresora", "Serie Nº", "Sucursal", "Detalles del Problema",
+                "Fecha.Reclamo", "Antigüedad (días)", "Año_Mes_Reclamo", "Mes",
+                "Fec. Solu.", "Año_Mes_Solu.", "Estado de reclamo", "Observación",
+                "Nro. ticket", "IP", "Contacto", "Teléfono", "Cargo",
+                "Reclamado a", "Reclamado por", "Medio de reclamo", "Imp. reserva"
+            };
+
+            using (XLWorkbook libro = new XLWorkbook())
+            {
+                IXLWorksheet hoja = libro.Worksheets.Add("BD_Reclamos");
+
+                // Fila 1: encabezados
+                for (int c = 0; c < encabezados.Length; c++)
+                {
+                    hoja.Cell(1, c + 1).Value = encabezados[c];
+                }
+
+                // Desde la fila 2: un reclamo por fila (exporta lo que se ve en la grilla)
+                int fila = 2;
+                foreach (DataGridViewRow r in dgvLista.Rows)
+                {
+                    DateTime? inicio = leerFecha(r, "Fecha_Inicio_Rec");
+                    DateTime? fin = leerFecha(r, "Fecha_Fin_Rec");
+
+                    object[] valores =
+                    {
+                        r.Cells["Modelo"].Value, r.Cells["NroSerial"].Value,
+                        r.Cells["Sucursal"].Value, r.Cells["DetalleProblema"].Value,
+                        inicio, r.Cells["DiasAtrasados"].Value,
+                        inicio?.ToString("yyyy-MM"), nombreMes(inicio),
+                        fin, fin?.ToString("yyyy-MM"),
+                        r.Cells["Estado"].Value, r.Cells["Observacion"].Value,
+                        r.Cells["NroTicket"].Value, r.Cells["IP"].Value,
+                        r.Cells["Nombre"].Value, r.Cells["Telefono"].Value, r.Cells["Cargo"].Value,
+                        r.Cells["Reclamado_A"].Value, r.Cells["Reclamado_Por"].Value,
+                        r.Cells["MedioReclamo"].Value, r.Cells["Reserva"].Value
+                    };
+
+                    for (int c = 0; c < valores.Length; c++)
+                    {
+                        object valor = valores[c];
+                        if (valor != null && valor != DBNull.Value)
+                        {
+                            hoja.Cell(fila, c + 1).Value = XLCellValue.FromObject(valor);
+                        }
+                    }
+                    fila++;
+                }
+
+                // Convertir el rango en Tabla de Excel: filtros, filas alternadas y el mismo estilo azul
+                IXLTable tabla = hoja.Range(1, 1, fila - 1, encabezados.Length).CreateTable("Reclamos");
+                tabla.Theme = XLTableTheme.TableStyleMedium9;
+
+                // Fila de total al final: cuenta los reclamos
+                tabla.ShowTotalsRow = true;
+                tabla.Field(0).TotalsRowLabel = "Total";
+                tabla.Field(2).TotalsRowFunction = XLTotalsRowFunction.Count;
+
+                // Fechas como dd/MM/yyyy
+                hoja.Column(5).Style.DateFormat.Format = "dd/MM/yyyy";
+                hoja.Column(9).Style.DateFormat.Format = "dd/MM/yyyy";
+
+                // Encabezado fijo al bajar, y anchos según el contenido
+                hoja.SheetView.FreezeRows(1);
+                hoja.Columns().AdjustToContents();
+
+                // Tope para las columnas de texto largo
+                if (hoja.Column(4).Width > 50) hoja.Column(4).Width = 50;
+                if (hoja.Column(12).Width > 45) hoja.Column(12).Width = 45;
+
+                libro.SaveAs(ruta);
             }
+        }
+        // Lee una fecha de la grilla; devuelve null si la celda está vacía
+        private static DateTime? leerFecha(DataGridViewRow fila, string columna)
+        {
+            object valor = fila.Cells[columna].Value;
+            if (valor == null || valor == DBNull.Value) return null;
+            return Convert.ToDateTime(valor);
+        }
+
+        // Nombre del mes en español con mayúscula inicial ("Marzo"); null si no hay fecha
+        private static string nombreMes(DateTime? fecha)
+        {
+            if (!fecha.HasValue) return null;
+            string mes = fecha.Value.ToString("MMMM", new CultureInfo("es-ES"));
+            return char.ToUpper(mes[0]) + mes.Substring(1);
         }
 
         private void btnEditar_Click(object sender, EventArgs e)
