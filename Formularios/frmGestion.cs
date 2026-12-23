@@ -168,6 +168,12 @@ namespace PrintSYS.Formularios
             // El menú Administración solo lo ve el admin (TL)
             usuariosToolStripMenuItem.Visible = Sesion.EsAdmin;
 
+            // Versión instalada por ClickOnce (desde Visual Studio no existe)
+            string version = Environment.GetEnvironmentVariable("ClickOnce_CurrentVersion");
+            toolStripStatusLabel1.Text = version != null
+                ? "Versión " + version
+                : "Versión de desarrollo";
+
             cargarReclamos("%");
             formatoListaReclamos();
 
