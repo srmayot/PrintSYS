@@ -721,6 +721,13 @@ namespace PrintSYS.Formularios
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
+            // Barra espaciadora sobre un combo: abre la lista de opciones
+            if (keyData == Keys.Space && ActiveControl is ComboBox combo && !combo.DroppedDown)
+            {
+                combo.DroppedDown = true;
+                return true;
+            }
+
             if (ordenTab == null) return base.ProcessCmdKey(ref msg, keyData);
 
             if (keyData == Keys.Tab || keyData == (Keys.Tab | Keys.Shift))
